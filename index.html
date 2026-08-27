@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Math Adventure ??</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+    transition: background 1s ease;
+}
+
+/* BACKGROUND SPACE */
+body.level-1 {
+    background:
+        radial-gradient(circle at 20% 20%, #243b80 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #4b176b 0%, transparent 30%),
+        linear-gradient(135deg, #03051c, #090b36, #16052d);
+}
+
+body.level-2 {
+    background:
+        radial-gradient(circle at 70% 20%, #165a83 0%, transparent 28%),
+        radial-gradient(circle at 20% 80%, #54236d 0%, transparent 30%),
+        linear-gradient(135deg, #020817, #061e3d, #260b3e);
+}
+
+body.level-3 {
+    background:
+        radial-gradient(circle at 25% 30%, #7b3f00 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #9b1850 0%, transparent 30%),
+        linear-gradient(135deg, #16040a, #35100d, #250526);
+}
+
+body.level-4 {
+    background:
+        radial-gradient(circle at 70% 30%, #006b70 0%, transparent 25%),
+        radial-gradient(circle at 20% 70%, #233d86 0%, transparent 30%),
+        linear-gradient(135deg, #02141b, #052f3a, #101849);
+}
+
+body.level-5 {
+    background:
+        radial-gradient(circle at 50% 10%, #713b9b 0%, transparent 30%),
+        radial-gradient(circle at 10% 80%, #a21b61 0%, transparent 30%),
+        linear-gradient(135deg, #12031e, #270b3f, #3c092d);
+}
+
+body.level-6 {
+    background:
+        radial-gradient(circle at 80% 20%, #116b87 0%, transparent 30%),
+        radial-gradient(circle at 30% 70%, #224f9e 0%, transparent 30%),
+        linear-gradient(135deg, #01101c, #052c46, #07163c);
+}
+
+body.level-7 {
+    background:
+        radial-gradient(circle at 20% 20%, #a85a00 0%, transparent 25%),
+        radial-gradient(circle at 80% 80%, #b91f4c 0%, transparent 30%),
+        linear-gradient(135deg, #1c0600, #3c1009, #32061b);
+}
+
+body.level-8 {
+    background:
+        radial-gradient(circle at 70% 30%, #00a3a3 0%, transparent 25%),
+        radial-gradient(circle at 20% 80%, #3940a4 0%, transparent 30%),
+        linear-gradient(135deg, #001718, #052e3e, #10154a);
+}
+
+body.level-9 {
+    background:
+        radial-gradient(circle at 50% 30%, #963ca4 0%, transparent 30%),
+        radial-gradient(circle at 10% 70%, #c31e65 0%, transparent 30%),
+        linear-gradient(135deg, #180020, #390a45, #460728);
+}
+
+body.level-10 {
+    background:
+        radial-gradient(circle at 50% 20%, #d08a16 0%, transparent 25%),
+        radial-gradient(circle at 20% 80%, #5934bd 0%, transparent 30%),
+        linear-gradient(135deg, #100715, #281142, #38150a);
+}
+
+/* STARS */
+.stars,
+.stars::before,
+.stars::after {
+    position: fixed;
+    content: "";
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        50px 80px white,
+        120px 180px white,
+        200px 70px white,
+        270px 140px white,
+        350px 40px white,
+        420px 220px white,
+        500px 100px white,
+        580px 180px white,
+        650px 60px white,
+        730px 250px white,
+        820px 90px white,
+        900px 190px white,
+        980px 50px white,
+        1060px 150px white,
+        1140px 80px white,
+        1220px 220px white,
+        1300px 60px white,
+        1380px 170px white,
+        80px 500px white,
+        190px 600px white,
+        310px 450px white,
+        440px 550px white,
+        560px 470px white,
+        690px 620px white,
+        810px 490px white,
+        940px 580px white,
+        1080px 450px white,
+        1200px 620px white,
+        1320px 500px white;
+    z-index: -1;
+}
+
+.stars {
+    top: 0;
+    left: 0;
+    opacity: .7;
+}
+
+.stars::before {
+    top: 100px;
+    left: 40px;
+    transform: scale(.6);
+    opacity: .6;
+}
+
+.stars::after {
+    top: 300px;
+    left: 100px;
+    transform: scale(.8);
+    opacity: .8;
+}
+
+/* CONTAINER */
+.container {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 25px 0 50px;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #63e6ff;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+}
+
+.stat {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 9px 15px;
+    font-weight: 600;
+}
+
+.stat span {
+    color: #63e6ff;
+}
+
+/* GAME CARD */
+.game-card {
+    background: rgba(8, 12, 45, .68);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.35);
+}
+
+/* HOME */
+#home {
+    text-align: center;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.astronaut {
+    font-size: 105px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(99,230,255,.6));
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(3deg);
+    }
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #63e6ff, #c77dff, #ff80ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    max-width: 650px;
+    color: #cdd3f5;
+    margin-bottom: 30px;
+}
+
+/* MODE */
+.mode-title {
+    margin-bottom: 15px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    min-width: 150px;
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    color: white;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.mode-btn:hover {
+    transform: translateY(-5px);
+    background: rgba(99,230,255,.2);
+    border-color: #63e6ff;
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #1479a8, #6334b5);
+    border-color: #63e6ff;
+    box-shadow: 0 0 25px rgba(99,230,255,.25);
+}
+
+.mode-desc {
+    margin-top: 15px;
+    color: #9ea8d5;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.start-btn,
+.next-btn,
+.restart-btn {
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    border-radius: 15px;
+    padding: 15px 35px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #00a8cc, #7c3aed);
+    box-shadow: 0 10px 30px rgba(99,102,241,.25);
+    transition: .25s;
+}
+
+.start-btn:hover,
+.next-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* GAME */
+#game {
+    display: none;
+}
+
+.game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.level-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+}
+
+.progress {
+    height: 10px;
+    flex: 1;
+    max-width: 450px;
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, #63e6ff, #a855f7);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+/* SPACE AREA */
+.space-area {
+    min-height: 230px;
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 40%, rgba(110,70,255,.35), transparent 18%),
+        radial-gradient(circle at 25% 65%, rgba(0,200,255,.2), transparent 20%),
+        rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.planet {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    right: 7%;
+    top: 25%;
+    background: linear-gradient(135deg, #e3a857, #8e3f4d);
+    box-shadow: inset -15px -10px 25px rgba(0,0,0,.4),
+                0 0 30px rgba(255,180,80,.3);
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 25px;
+    border: 5px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+    left: -20px;
+    top: 30px;
+}
+
+.mini-astronaut {
+    position: absolute;
+    font-size: 65px;
+    left: 7%;
+    top: 28%;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.meteor {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    top: 20%;
+    left: 45%;
+    box-shadow: 0 0 15px white;
+    animation: meteor 4s linear infinite;
+}
+
+@keyframes meteor {
+    from {
+        transform: translate(0,0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(400px,300px);
+        opacity: 0;
+    }
+}
+
+/* QUESTION */
+.question-box {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.operation {
+    color: #9fa9d8;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.question {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 8vw, 65px);
+    font-weight: 800;
+    text-shadow: 0 0 25px rgba(99,230,255,.25);
+}
+
+.answer-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.answer-input {
+    width: min(300px, 70%);
+    padding: 16px 20px;
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 15px;
+    outline: none;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.answer-input:focus {
+    border-color: #63e6ff;
+    box-shadow: 0 0 20px rgba(99,230,255,.15);
+}
+
+.submit-btn {
+    padding: 0 25px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: #63e6ff;
+    color: #06101e;
+    font-weight: 800;
+    font-family: 'Poppins', sans-serif;
+}
+
+.feedback {
+    min-height: 35px;
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.correct {
+    color: #57f287;
+}
+
+.wrong {
+    color: #ff6b7a;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* RESULT */
+#result {
+    display: none;
+    text-align: center;
+    min-height: 620px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.trophy {
+    font-size: 100px;
+    animation: float 2s infinite;
+}
+
+.result-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    margin: 15px;
+}
+
+.result-text {
+    color: #bfc7ec;
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+
+    .container {
+        padding-top: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    .stats {
+        justify-content: center;
+    }
+
+    .game-card {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    #home,
+    #result {
+        min-height: 600px;
+    }
+
+    .astronaut {
+        font-size: 80px;
+    }
+
+    .game-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .progress {
+        max-width: none;
+        width: 100%;
+    }
+
+    .answer-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .answer-input {
+        width: 100%;
+    }
+
+    .submit-btn {
+        padding: 15px 30px;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body class="level-1">
+
+<div class="stars"></div>
+
+<div class="container">
+
+<header>
+    <div class="logo">?? SPACE<span>MATH</span></div>
+
+    <div class="stats">
+        <div class="stat">? <span id="score">0</span></div>
+        <div class="stat">?? <span id="lives">3</span></div>
+    </div>
+</header>
+
+<div class="game-card">
+
+<!-- HOME -->
+<section id="home">
+
+    <div class="astronaut">?????</div>
+
+    <h1>
+        <span class="gradient-text">SPACE MATH</span>
+        ??
+    </h1>
+
+    <p class="subtitle">
+        Jelajahi luar angkasa sambil mengasah kemampuan matematika dasar!
+        Selesaikan level 1 sampai 10 dan kumpulkan poin sebanyak mungkin.
+    </p>
+
+    <h3 class="mode-title">PILIH MODE</h3>
+
+    <div class="mode-buttons">
+
+        <button class="mode-btn active"
+                onclick="selectMode('easy', this)">
+            ?? EASY
+        </button>
+
+        <button class="mode-btn"
+                onclick="selectMode('medium', this)">
+            ?? MEDIUM
+        </button>
+
+        <button class="mode-btn"
+                onclick="selectMode('hard', this)">
+            ?? HARD
+        </button>
+
+    </div>
+
+    <div id="modeDesc" class="mode-desc">
+        Angka kecil dan soal sederhana. Cocok untuk pemula.
+    </div>
+
+    <button class="start-btn" onclick="startGame()">
+        ?? MULAI PETUALANGAN
+    </button>
+
+</section>
+
+
+<!-- GAME -->
+<section id="game">
+
+    <div class="game-top">
+
+        <div class="level-title">
+            LEVEL <span id="level">1</span>/10
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+    <div class="space-area">
+
+        <div class="planet"></div>
+
+        <div class="mini-astronaut">?????</div>
+
+        <div class="meteor"></div>
+
+    </div>
+
+    <div class="question-box">
+
+        <div class="operation" id="operation">
+            MATEMATIKA
+        </div>
+
+        <div class="question" id="question">
+            5 + 5 = ?
+        </div>
+
+        <div class="answer-area">
+
+            <input
+                type="number"
+                id="answer"
+                class="answer-input"
+                placeholder="Jawaban..."
+                autocomplete="off"
+            >
+
+            <button
+                class="submit-btn"
+                onclick="checkAnswer()">
+                JAWAB
+            </button>
+
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <button
+            id="nextBtn"
+            class="next-btn hidden"
+            onclick="nextQuestion()">
+            LANJUT ??
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT -->
+<section id="result">
+
+    <div class="trophy">??</div>
+
+    <h1>
+        <span class="gradient-text">MISI SELESAI!</span>
+    </h1>
+
+    <div class="result-score">
+        <span id="finalScore">0</span> ?
+    </div>
+
+    <p class="result-text" id="resultMessage">
+        Hebat! Kamu berhasil menyelesaikan misi matematika.
+    </p>
+
+    <button class="restart-btn" onclick="restartGame()">
+        ?? MAIN LAGI
+    </button>
+
+</section>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   GAME VARIABLES
+========================= */
+
+let selectedMode = "easy";
+let level = 1;
+let score = 0;
+let lives = 3;
+let correctAnswer = 0;
+let questionAnswered = false;
+
+
+/* =========================
+   MODE
+========================= */
+
+const modeDescriptions = {
+
+    easy:
+        "Angka kecil dan soal sederhana. Cocok untuk pemula.",
+
+    medium:
+        "Angka lebih besar dengan kombinasi operasi matematika.",
+
+    hard:
+        "Soal menantang dengan angka besar dan operasi kompleks."
+};
+
+
+function selectMode(mode, button) {
+
+    selectedMode = mode;
+
+    document.querySelectorAll(".mode-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById("modeDesc").textContent =
+        modeDescriptions[mode];
+}
+
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame() {
+
+    level = 1;
+    score = 0;
+    lives = 3;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("lives").textContent = lives;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    updateBackground();
+
+    generateQuestion();
+}
+
+
+/* =========================
+   GENERATE QUESTION
+========================= */
+
+function generateQuestion() {
+
+    questionAnswered = false;
+
+    document.getElementById("nextBtn")
+        .classList.add("hidden");
+
+    document.getElementById("feedback")
+        .textContent = "";
+
+    const input = document.getElementById("answer");
+
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+
+    document.getElementById("level")
+        .textContent = level;
+
+    document.getElementById("progressBar")
+        .style.width = (level * 10) + "%";
+
+
+    let operation;
+    let a;
+    let b;
+
+    /* EASY */
+
+    if (selectedMode === "easy") {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(1, 20);
+            b = random(1, 20);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(1, 20);
+            b = random(1, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(1, 10);
+            b = random(1, 10);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(1, 10);
+            correctAnswer = random(1, 10);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    /* MEDIUM */
+
+    else if (selectedMode === "medium") {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(10, 100);
+            b = random(10, 100);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(20, 150);
+            b = random(1, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(5, 20);
+            b = random(2, 12);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(2, 15);
+            correctAnswer = random(2, 20);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    /* HARD */
+
+    else {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(100, 1000);
+            b = random(100, 1000);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(200, 1500);
+            b = random(50, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(10, 50);
+            b = random(5, 30);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(5, 30);
+            correctAnswer = random(5, 50);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    document.getElementById("operation")
+        .textContent = getOperationName(operation);
+
+    document.getElementById("question")
+        .textContent = `${a} ${operation} ${b} = ?`;
+}
+
+
+/* =========================
+   CHECK ANSWER
+========================= */
+
+function checkAnswer() {
+
+    if (questionAnswered) return;
+
+    const input = document.getElementById("answer");
+
+    const userAnswer = Number(input.value);
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if (input.value.trim() === "") {
+
+        feedback.textContent =
+            "?? Masukkan jawaban terlebih dahulu!";
+
+        feedback.className = "feedback wrong";
+
+        return;
+    }
+
+
+    questionAnswered = true;
+    input.disabled = true;
+
+
+    if (userAnswer === correctAnswer) {
+
+        score += 10;
+
+        document.getElementById("score")
+            .textContent = score;
+
+        feedback.textContent =
+            "?? BENAR! +10 POIN ??";
+
+        feedback.className =
+            "feedback correct";
+
+        document.getElementById("nextBtn")
+            .classList.remove("hidden");
+
+        createStars();
+
+    }
+
+    else {
+
+        lives--;
+
+        document.getElementById("lives")
+            .textContent = lives;
+
+        feedback.textContent =
+            `? SALAH! Jawaban yang benar adalah ${correctAnswer}`;
+
+        feedback.className =
+            "feedback wrong";
+
+        document.getElementById("nextBtn")
+            .classList.remove("hidden");
+
+        if (lives <= 0) {
+
+            setTimeout(() => {
+
+                gameOver();
+
+            }, 1000);
+
+        }
+
+    }
+}
+
+
+/* =========================
+   NEXT QUESTION
+========================= */
+
+function nextQuestion() {
+
+    if (lives <= 0) {
+
+        gameOver();
+
+        return;
+    }
+
+    if (level >= 10) {
+
+        finishGame();
+
+        return;
+    }
+
+    level++;
+
+    updateBackground();
+
+    generateQuestion();
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver() {
+
+    document.getElementById("game")
+        .style.display = "none";
+
+    document.getElementById("result")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML = '<span class="gradient-text">MISI GAGAL!</span>';
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    document.getElementById("resultMessage")
+        .textContent =
+        "Astronot, jangan menyerah! Coba lagi dan kalahkan skor sebelumnya.";
+}
+
+
+/* =========================
+   FINISH GAME
+========================= */
+
+function finishGame() {
+
+    document.getElementById("game")
+        .style.display = "none";
+
+    document.getElementById("result")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML =
+        '<span class="gradient-text">MISI BERHASIL!</span>';
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    document.getElementById("resultMessage")
+        .textContent =
+        `Luar biasa! Kamu menyelesaikan 10 level dengan ${score} poin. ????`;
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartGame() {
+
+    document.getElementById("result")
+        .style.display = "none";
+
+    document.getElementById("home")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML =
+        '<span class="gradient-text">MISI SELESAI!</span>';
+
+    document.getElementById("lives")
+        .textContent = "3";
+
+    document.getElementById("score")
+        .textContent = "0";
+
+    document.body.className = "level-1";
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+function updateBackground() {
+
+    document.body.className =
+        "level-" + level;
+}
+
+
+/* =========================
+   RANDOM NUMBER
+========================= */
+
+function random(min, max) {
+
+    return Math.floor(
+        Math.random() * (max - min + 1)
+    ) + min;
+}
+
+
+/* =========================
+   OPERATION NAME
+========================= */
+
+function getOperationName(operation) {
+
+    const names = {
+
+        "+": "PENJUMLAHAN",
+
+        "-": "PENGURANGAN",
+
+        "×": "PERKALIAN",
+
+        "÷": "PEMBAGIAN"
+
+    };
+
+    return names[operation];
+}
+
+
+/* =========================
+   STAR EFFECT
+========================= */
+
+function createStars() {
+
+    for (let i = 0; i < 12; i++) {
+
+        const star =
+            document.createElement("div");
+
+        star.textContent = "?";
+
+        star.style.position = "fixed";
+        star.style.left =
+            Math.random() * 100 + "%";
+
+        star.style.top =
+            Math.random() * 100 + "%";
+
+        star.style.fontSize =
+            Math.random() * 20 + 12 + "px";
+
+        star.style.pointerEvents = "none";
+
+        star.style.zIndex = "999";
+
+        document.body.appendChild(star);
+
+        star.animate(
+            [
+                {
+                    transform: "scale(0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(1.5) rotate(180deg)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(0) rotate(360deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 1000,
+                easing: "ease-out"
+            }
+        );
+
+        setTimeout(() => {
+
+            star.remove();
+
+        }, 1000);
+    }
+}
+
+
+/* =========================
+   ENTER KEY
+========================= */
+
+document.getElementById("answer")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            if (!questionAnswered) {
+
+                checkAnswer();
+
+            } else {
+
+                nextQuestion();
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Math Adventure ??</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+    transition: background 1s ease;
+}
+
+/* BACKGROUND SPACE */
+body.level-1 {
+    background:
+        radial-gradient(circle at 20% 20%, #243b80 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #4b176b 0%, transparent 30%),
+        linear-gradient(135deg, #03051c, #090b36, #16052d);
+}
+
+body.level-2 {
+    background:
+        radial-gradient(circle at 70% 20%, #165a83 0%, transparent 28%),
+        radial-gradient(circle at 20% 80%, #54236d 0%, transparent 30%),
+        linear-gradient(135deg, #020817, #061e3d, #260b3e);
+}
+
+body.level-3 {
+    background:
+        radial-gradient(circle at 25% 30%, #7b3f00 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #9b1850 0%, transparent 30%),
+        linear-gradient(135deg, #16040a, #35100d, #250526);
+}
+
+body.level-4 {
+    background:
+        radial-gradient(circle at 70% 30%, #006b70 0%, transparent 25%),
+        radial-gradient(circle at 20% 70%, #233d86 0%, transparent 30%),
+        linear-gradient(135deg, #02141b, #052f3a, #101849);
+}
+
+body.level-5 {
+    background:
+        radial-gradient(circle at 50% 10%, #713b9b 0%, transparent 30%),
+        radial-gradient(circle at 10% 80%, #a21b61 0%, transparent 30%),
+        linear-gradient(135deg, #12031e, #270b3f, #3c092d);
+}
+
+body.level-6 {
+    background:
+        radial-gradient(circle at 80% 20%, #116b87 0%, transparent 30%),
+        radial-gradient(circle at 30% 70%, #224f9e 0%, transparent 30%),
+        linear-gradient(135deg, #01101c, #052c46, #07163c);
+}
+
+body.level-7 {
+    background:
+        radial-gradient(circle at 20% 20%, #a85a00 0%, transparent 25%),
+        radial-gradient(circle at 80% 80%, #b91f4c 0%, transparent 30%),
+        linear-gradient(135deg, #1c0600, #3c1009, #32061b);
+}
+
+body.level-8 {
+    background:
+        radial-gradient(circle at 70% 30%, #00a3a3 0%, transparent 25%),
+        radial-gradient(circle at 20% 80%, #3940a4 0%, transparent 30%),
+        linear-gradient(135deg, #001718, #052e3e, #10154a);
+}
+
+body.level-9 {
+    background:
+        radial-gradient(circle at 50% 30%, #963ca4 0%, transparent 30%),
+        radial-gradient(circle at 10% 70%, #c31e65 0%, transparent 30%),
+        linear-gradient(135deg, #180020, #390a45, #460728);
+}
+
+body.level-10 {
+    background:
+        radial-gradient(circle at 50% 20%, #d08a16 0%, transparent 25%),
+        radial-gradient(circle at 20% 80%, #5934bd 0%, transparent 30%),
+        linear-gradient(135deg, #100715, #281142, #38150a);
+}
+
+/* STARS */
+.stars,
+.stars::before,
+.stars::after {
+    position: fixed;
+    content: "";
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        50px 80px white,
+        120px 180px white,
+        200px 70px white,
+        270px 140px white,
+        350px 40px white,
+        420px 220px white,
+        500px 100px white,
+        580px 180px white,
+        650px 60px white,
+        730px 250px white,
+        820px 90px white,
+        900px 190px white,
+        980px 50px white,
+        1060px 150px white,
+        1140px 80px white,
+        1220px 220px white,
+        1300px 60px white,
+        1380px 170px white,
+        80px 500px white,
+        190px 600px white,
+        310px 450px white,
+        440px 550px white,
+        560px 470px white,
+        690px 620px white,
+        810px 490px white,
+        940px 580px white,
+        1080px 450px white,
+        1200px 620px white,
+        1320px 500px white;
+    z-index: -1;
+}
+
+.stars {
+    top: 0;
+    left: 0;
+    opacity: .7;
+}
+
+.stars::before {
+    top: 100px;
+    left: 40px;
+    transform: scale(.6);
+    opacity: .6;
+}
+
+.stars::after {
+    top: 300px;
+    left: 100px;
+    transform: scale(.8);
+    opacity: .8;
+}
+
+/* CONTAINER */
+.container {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 25px 0 50px;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #63e6ff;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+}
+
+.stat {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 9px 15px;
+    font-weight: 600;
+}
+
+.stat span {
+    color: #63e6ff;
+}
+
+/* GAME CARD */
+.game-card {
+    background: rgba(8, 12, 45, .68);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.35);
+}
+
+/* HOME */
+#home {
+    text-align: center;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.astronaut {
+    font-size: 105px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(99,230,255,.6));
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(3deg);
+    }
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #63e6ff, #c77dff, #ff80ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    max-width: 650px;
+    color: #cdd3f5;
+    margin-bottom: 30px;
+}
+
+/* MODE */
+.mode-title {
+    margin-bottom: 15px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    min-width: 150px;
+    padding: 15px 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    color: white;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.mode-btn:hover {
+    transform: translateY(-5px);
+    background: rgba(99,230,255,.2);
+    border-color: #63e6ff;
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #1479a8, #6334b5);
+    border-color: #63e6ff;
+    box-shadow: 0 0 25px rgba(99,230,255,.25);
+}
+
+.mode-desc {
+    margin-top: 15px;
+    color: #9ea8d5;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.start-btn,
+.next-btn,
+.restart-btn {
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    border-radius: 15px;
+    padding: 15px 35px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #00a8cc, #7c3aed);
+    box-shadow: 0 10px 30px rgba(99,102,241,.25);
+    transition: .25s;
+}
+
+.start-btn:hover,
+.next-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* GAME */
+#game {
+    display: none;
+}
+
+.game-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.level-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+}
+
+.progress {
+    height: 10px;
+    flex: 1;
+    max-width: 450px;
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, #63e6ff, #a855f7);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+/* SPACE AREA */
+.space-area {
+    min-height: 230px;
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 40%, rgba(110,70,255,.35), transparent 18%),
+        radial-gradient(circle at 25% 65%, rgba(0,200,255,.2), transparent 20%),
+        rgba(0,0,0,.15);
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.planet {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    right: 7%;
+    top: 25%;
+    background: linear-gradient(135deg, #e3a857, #8e3f4d);
+    box-shadow: inset -15px -10px 25px rgba(0,0,0,.4),
+                0 0 30px rgba(255,180,80,.3);
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 25px;
+    border: 5px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+    left: -20px;
+    top: 30px;
+}
+
+.mini-astronaut {
+    position: absolute;
+    font-size: 65px;
+    left: 7%;
+    top: 28%;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.meteor {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    top: 20%;
+    left: 45%;
+    box-shadow: 0 0 15px white;
+    animation: meteor 4s linear infinite;
+}
+
+@keyframes meteor {
+    from {
+        transform: translate(0,0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(400px,300px);
+        opacity: 0;
+    }
+}
+
+/* QUESTION */
+.question-box {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.operation {
+    color: #9fa9d8;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.question {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 8vw, 65px);
+    font-weight: 800;
+    text-shadow: 0 0 25px rgba(99,230,255,.25);
+}
+
+.answer-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.answer-input {
+    width: min(300px, 70%);
+    padding: 16px 20px;
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 15px;
+    outline: none;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.answer-input:focus {
+    border-color: #63e6ff;
+    box-shadow: 0 0 20px rgba(99,230,255,.15);
+}
+
+.submit-btn {
+    padding: 0 25px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: #63e6ff;
+    color: #06101e;
+    font-weight: 800;
+    font-family: 'Poppins', sans-serif;
+}
+
+.feedback {
+    min-height: 35px;
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.correct {
+    color: #57f287;
+}
+
+.wrong {
+    color: #ff6b7a;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* RESULT */
+#result {
+    display: none;
+    text-align: center;
+    min-height: 620px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.trophy {
+    font-size: 100px;
+    animation: float 2s infinite;
+}
+
+.result-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    margin: 15px;
+}
+
+.result-text {
+    color: #bfc7ec;
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+
+    .container {
+        padding-top: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    .stats {
+        justify-content: center;
+    }
+
+    .game-card {
+        padding: 20px;
+        border-radius: 22px;
+    }
+
+    #home,
+    #result {
+        min-height: 600px;
+    }
+
+    .astronaut {
+        font-size: 80px;
+    }
+
+    .game-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .progress {
+        max-width: none;
+        width: 100%;
+    }
+
+    .answer-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .answer-input {
+        width: 100%;
+    }
+
+    .submit-btn {
+        padding: 15px 30px;
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body class="level-1">
+
+<div class="stars"></div>
+
+<div class="container">
+
+<header>
+    <div class="logo">?? SPACE<span>MATH</span></div>
+
+    <div class="stats">
+        <div class="stat">? <span id="score">0</span></div>
+        <div class="stat">?? <span id="lives">3</span></div>
+    </div>
+</header>
+
+<div class="game-card">
+
+<!-- HOME -->
+<section id="home">
+
+    <div class="astronaut">?????</div>
+
+    <h1>
+        <span class="gradient-text">SPACE MATH</span>
+        ??
+    </h1>
+
+    <p class="subtitle">
+        Jelajahi luar angkasa sambil mengasah kemampuan matematika dasar!
+        Selesaikan level 1 sampai 10 dan kumpulkan poin sebanyak mungkin.
+    </p>
+
+    <h3 class="mode-title">PILIH MODE</h3>
+
+    <div class="mode-buttons">
+
+        <button class="mode-btn active"
+                onclick="selectMode('easy', this)">
+            ?? EASY
+        </button>
+
+        <button class="mode-btn"
+                onclick="selectMode('medium', this)">
+            ?? MEDIUM
+        </button>
+
+        <button class="mode-btn"
+                onclick="selectMode('hard', this)">
+            ?? HARD
+        </button>
+
+    </div>
+
+    <div id="modeDesc" class="mode-desc">
+        Angka kecil dan soal sederhana. Cocok untuk pemula.
+    </div>
+
+    <button class="start-btn" onclick="startGame()">
+        ?? MULAI PETUALANGAN
+    </button>
+
+</section>
+
+
+<!-- GAME -->
+<section id="game">
+
+    <div class="game-top">
+
+        <div class="level-title">
+            LEVEL <span id="level">1</span>/10
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+    </div>
+
+    <div class="space-area">
+
+        <div class="planet"></div>
+
+        <div class="mini-astronaut">?????</div>
+
+        <div class="meteor"></div>
+
+    </div>
+
+    <div class="question-box">
+
+        <div class="operation" id="operation">
+            MATEMATIKA
+        </div>
+
+        <div class="question" id="question">
+            5 + 5 = ?
+        </div>
+
+        <div class="answer-area">
+
+            <input
+                type="number"
+                id="answer"
+                class="answer-input"
+                placeholder="Jawaban..."
+                autocomplete="off"
+            >
+
+            <button
+                class="submit-btn"
+                onclick="checkAnswer()">
+                JAWAB
+            </button>
+
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <button
+            id="nextBtn"
+            class="next-btn hidden"
+            onclick="nextQuestion()">
+            LANJUT ??
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- RESULT -->
+<section id="result">
+
+    <div class="trophy">??</div>
+
+    <h1>
+        <span class="gradient-text">MISI SELESAI!</span>
+    </h1>
+
+    <div class="result-score">
+        <span id="finalScore">0</span> ?
+    </div>
+
+    <p class="result-text" id="resultMessage">
+        Hebat! Kamu berhasil menyelesaikan misi matematika.
+    </p>
+
+    <button class="restart-btn" onclick="restartGame()">
+        ?? MAIN LAGI
+    </button>
+
+</section>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   GAME VARIABLES
+========================= */
+
+let selectedMode = "easy";
+let level = 1;
+let score = 0;
+let lives = 3;
+let correctAnswer = 0;
+let questionAnswered = false;
+
+
+/* =========================
+   MODE
+========================= */
+
+const modeDescriptions = {
+
+    easy:
+        "Angka kecil dan soal sederhana. Cocok untuk pemula.",
+
+    medium:
+        "Angka lebih besar dengan kombinasi operasi matematika.",
+
+    hard:
+        "Soal menantang dengan angka besar dan operasi kompleks."
+};
+
+
+function selectMode(mode, button) {
+
+    selectedMode = mode;
+
+    document.querySelectorAll(".mode-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById("modeDesc").textContent =
+        modeDescriptions[mode];
+}
+
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame() {
+
+    level = 1;
+    score = 0;
+    lives = 3;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("lives").textContent = lives;
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    updateBackground();
+
+    generateQuestion();
+}
+
+
+/* =========================
+   GENERATE QUESTION
+========================= */
+
+function generateQuestion() {
+
+    questionAnswered = false;
+
+    document.getElementById("nextBtn")
+        .classList.add("hidden");
+
+    document.getElementById("feedback")
+        .textContent = "";
+
+    const input = document.getElementById("answer");
+
+    input.value = "";
+    input.disabled = false;
+    input.focus();
+
+    document.getElementById("level")
+        .textContent = level;
+
+    document.getElementById("progressBar")
+        .style.width = (level * 10) + "%";
+
+
+    let operation;
+    let a;
+    let b;
+
+    /* EASY */
+
+    if (selectedMode === "easy") {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(1, 20);
+            b = random(1, 20);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(1, 20);
+            b = random(1, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(1, 10);
+            b = random(1, 10);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(1, 10);
+            correctAnswer = random(1, 10);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    /* MEDIUM */
+
+    else if (selectedMode === "medium") {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(10, 100);
+            b = random(10, 100);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(20, 150);
+            b = random(1, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(5, 20);
+            b = random(2, 12);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(2, 15);
+            correctAnswer = random(2, 20);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    /* HARD */
+
+    else {
+
+        const operations = ["+", "-", "×", "÷"];
+
+        operation =
+            operations[Math.floor(Math.random() * operations.length)];
+
+        if (operation === "+") {
+
+            a = random(100, 1000);
+            b = random(100, 1000);
+
+            correctAnswer = a + b;
+
+        }
+
+        else if (operation === "-") {
+
+            a = random(200, 1500);
+            b = random(50, a);
+
+            correctAnswer = a - b;
+
+        }
+
+        else if (operation === "×") {
+
+            a = random(10, 50);
+            b = random(5, 30);
+
+            correctAnswer = a * b;
+
+        }
+
+        else {
+
+            b = random(5, 30);
+            correctAnswer = random(5, 50);
+
+            a = b * correctAnswer;
+
+        }
+
+    }
+
+
+    document.getElementById("operation")
+        .textContent = getOperationName(operation);
+
+    document.getElementById("question")
+        .textContent = `${a} ${operation} ${b} = ?`;
+}
+
+
+/* =========================
+   CHECK ANSWER
+========================= */
+
+function checkAnswer() {
+
+    if (questionAnswered) return;
+
+    const input = document.getElementById("answer");
+
+    const userAnswer = Number(input.value);
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if (input.value.trim() === "") {
+
+        feedback.textContent =
+            "?? Masukkan jawaban terlebih dahulu!";
+
+        feedback.className = "feedback wrong";
+
+        return;
+    }
+
+
+    questionAnswered = true;
+    input.disabled = true;
+
+
+    if (userAnswer === correctAnswer) {
+
+        score += 10;
+
+        document.getElementById("score")
+            .textContent = score;
+
+        feedback.textContent =
+            "?? BENAR! +10 POIN ??";
+
+        feedback.className =
+            "feedback correct";
+
+        document.getElementById("nextBtn")
+            .classList.remove("hidden");
+
+        createStars();
+
+    }
+
+    else {
+
+        lives--;
+
+        document.getElementById("lives")
+            .textContent = lives;
+
+        feedback.textContent =
+            `? SALAH! Jawaban yang benar adalah ${correctAnswer}`;
+
+        feedback.className =
+            "feedback wrong";
+
+        document.getElementById("nextBtn")
+            .classList.remove("hidden");
+
+        if (lives <= 0) {
+
+            setTimeout(() => {
+
+                gameOver();
+
+            }, 1000);
+
+        }
+
+    }
+}
+
+
+/* =========================
+   NEXT QUESTION
+========================= */
+
+function nextQuestion() {
+
+    if (lives <= 0) {
+
+        gameOver();
+
+        return;
+    }
+
+    if (level >= 10) {
+
+        finishGame();
+
+        return;
+    }
+
+    level++;
+
+    updateBackground();
+
+    generateQuestion();
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver() {
+
+    document.getElementById("game")
+        .style.display = "none";
+
+    document.getElementById("result")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML = '<span class="gradient-text">MISI GAGAL!</span>';
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    document.getElementById("resultMessage")
+        .textContent =
+        "Astronot, jangan menyerah! Coba lagi dan kalahkan skor sebelumnya.";
+}
+
+
+/* =========================
+   FINISH GAME
+========================= */
+
+function finishGame() {
+
+    document.getElementById("game")
+        .style.display = "none";
+
+    document.getElementById("result")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML =
+        '<span class="gradient-text">MISI BERHASIL!</span>';
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    document.getElementById("resultMessage")
+        .textContent =
+        `Luar biasa! Kamu menyelesaikan 10 level dengan ${score} poin. ????`;
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartGame() {
+
+    document.getElementById("result")
+        .style.display = "none";
+
+    document.getElementById("home")
+        .style.display = "flex";
+
+    document.querySelector(".trophy")
+        .textContent = "??";
+
+    document.querySelector("#result h1")
+        .innerHTML =
+        '<span class="gradient-text">MISI SELESAI!</span>';
+
+    document.getElementById("lives")
+        .textContent = "3";
+
+    document.getElementById("score")
+        .textContent = "0";
+
+    document.body.className = "level-1";
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+function updateBackground() {
+
+    document.body.className =
+        "level-" + level;
+}
+
+
+/* =========================
+   RANDOM NUMBER
+========================= */
+
+function random(min, max) {
+
+    return Math.floor(
+        Math.random() * (max - min + 1)
+    ) + min;
+}
+
+
+/* =========================
+   OPERATION NAME
+========================= */
+
+function getOperationName(operation) {
+
+    const names = {
+
+        "+": "PENJUMLAHAN",
+
+        "-": "PENGURANGAN",
+
+        "×": "PERKALIAN",
+
+        "÷": "PEMBAGIAN"
+
+    };
+
+    return names[operation];
+}
+
+
+/* =========================
+   STAR EFFECT
+========================= */
+
+function createStars() {
+
+    for (let i = 0; i < 12; i++) {
+
+        const star =
+            document.createElement("div");
+
+        star.textContent = "?";
+
+        star.style.position = "fixed";
+        star.style.left =
+            Math.random() * 100 + "%";
+
+        star.style.top =
+            Math.random() * 100 + "%";
+
+        star.style.fontSize =
+            Math.random() * 20 + 12 + "px";
+
+        star.style.pointerEvents = "none";
+
+        star.style.zIndex = "999";
+
+        document.body.appendChild(star);
+
+        star.animate(
+            [
+                {
+                    transform: "scale(0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(1.5) rotate(180deg)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(0) rotate(360deg)",
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 1000,
+                easing: "ease-out"
+            }
+        );
+
+        setTimeout(() => {
+
+            star.remove();
+
+        }, 1000);
+    }
+}
+
+
+/* =========================
+   ENTER KEY
+========================= */
+
+document.getElementById("answer")
+    .addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            if (!questionAnswered) {
+
+                checkAnswer();
+
+            } else {
+
+                nextQuestion();
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
